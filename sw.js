@@ -5,7 +5,7 @@
    Cross-origin (Supabase / Open-Meteo): untouched.
    ============================================================ */
 
-const VERSION = "prisheta-v1.0.0";
+const VERSION = "prisheta-v1.1.0";
 const SHELL = [
   "./",
   "./index.html",

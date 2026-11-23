@@ -284,7 +284,23 @@ function render() {
     looks: renderLooks,
     settings: renderSettings,
   };
-  root.innerHTML = (views[state.screen] || renderHome)();
+  let html = (views[state.screen] || renderHome)();
+
+  // A quiet note for the anniversary days — the app was made as a gift.
+  const today = new Date();
+  const anniversaryDays =
+    today.getMonth() === 10 && [23, 24, 25].includes(today.getDate());
+  if (state.screen === "home" && anniversaryDays) {
+    const note = `
+      <aside class="anniversary">
+        <span class="anniv-star" aria-hidden="true">✦</span>
+        <p><b>Happy 2nd anniversary, my love.</b>
+        Two years of you — and a wardrobe for every day ahead.</p>
+      </aside>`;
+    html = html.replace("</section>", `</section>${note}`);
+  }
+
+  root.innerHTML = html;
   root.classList.remove("enter");
   void root.offsetWidth;
   root.classList.add("enter");
