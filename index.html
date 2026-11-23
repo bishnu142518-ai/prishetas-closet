@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080B">
+  <meta name="description" content="Prisheta's Closet — a virtual wardrobe that photographs your pieces and styles them for any occasion.">
+  <meta name="color-scheme" content="dark">
+
+  <title>Prisheta's Closet — Virtual Wardrobe</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Prisheta's Closet">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- shared svg defs -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F6E8BA"/>
+        <stop offset=".55" stop-color="#D8B65A"/>
+        <stop offset="1" stop-color="#B0892F"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 10.6 12 3.4l8.5 7.2V20a1 1 0 0 1-1 1h-4.6v-5.6H9.1V21H4.5a1 1 0 0 1-1-1z"/>
+    </symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/>
+      <path d="M12 7.4 16.6 12 12 16.6 7.4 12z" opacity=".55"/>
+    </symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 7.6V7a2 2 0 1 0-2-2"/>
+      <path d="M12 7.6 3.6 16.9c-.7.7-.3 1.9.7 1.9h15.4c1 0 1.4-1.2.7-1.9L12 7.6z"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20.4s-7.4-4.5-9.3-9.3A5.1 5.1 0 0 1 12 6.5a5.1 5.1 0 0 1 9.3 4.6c-1.9 4.8-9.3 9.3-9.3 9.3z"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7.5h7M15.5 7.5H20M4 16.5h3.5M12 16.5H20"/>
+      <circle cx="13" cy="7.5" r="2.2"/>
+      <circle cx="9.5" cy="16.5" r="2.2"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 8.4h3.1l1.5-2.2h7.8l1.5 2.2h3.1v10.2a1.4 1.4 0 0 1-1.4 1.4H4.9a1.4 1.4 0 0 1-1.4-1.4z"/>
+      <circle cx="12" cy="13.4" r="3.5"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5v11m0 0 4-4m-4 4-4-4"/>
+      <path d="M4 16.5v2.6a1.4 1.4 0 0 0 1.4 1.4h13.2a1.4 1.4 0 0 0 1.4-1.4v-2.6"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.1"/>
+      <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.2 19.2a4.2 4.2 0 0 1-.5-8.4 5.5 5.5 0 0 1 10.6-1.4 4.4 4.4 0 0 1 .3 8.7z"/>
+    </symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.2 15.6a4.2 4.2 0 0 1-.5-8.4 5.5 5.5 0 0 1 10.6-1.4 4.4 4.4 0 0 1 .3 8.7z"/>
+      <path d="M8.4 18.2l-.8 2M12.4 18.2l-.8 2M16.4 18.2l-.8 2"/>
+    </symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 6.2 9.8 4M12 6.2 14.2 4M12 17.8 9.8 20M12 17.8l2.2 2.2M6.1 9.5 3.4 9M6.1 14.5 3.4 15M17.9 9.5l2.7-.5M17.9 14.5l2.7.5"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.2 14.8A8.5 8.5 0 0 1 9.2 3.8a8.6 8.6 0 1 0 11 11z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4.5 12.6 4.7 4.7L19.5 6.9"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-act="tab" data-tab="home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="#131318" stroke="url(#gold)" stroke-width="2.4"/>
+          <text x="32" y="30" text-anchor="middle" dominant-baseline="central"
+                font-family="'Playfair Display', Georgia, serif" font-weight="700"
+                font-size="30" fill="url(#gold)">P</text>
+          <path d="M32 45.6l2.6 2.6-2.6 2.6-2.6-2.6z" fill="url(#gold)"/>
+          <path d="M20 48.2h6.5M37.5 48.2H44" stroke="url(#gold)" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Prisheta's Closet</span>
+          <span class="brand-sub">virtual wardrobe</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-install" hidden aria-label="Install app" data-act="install">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-install"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Settings" data-act="tab" data-tab="settings">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="screen" class="screen" tabindex="-1"></main>
+
+    <nav class="tabbar" aria-label="Main">
+      <button class="tab active" data-act="tab" data-tab="home">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span>
+      </button>
+      <button class="tab" data-act="tab" data-tab="occasions">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-diamond"/></svg><span>Occasions</span>
+      </button>
+      <button class="tab" data-act="tab" data-tab="closet">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-hanger"/></svg><span>Closet</span>
+      </button>
+      <button class="tab" data-act="tab" data-tab="looks">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>Looks</span>
+      </button>
+      <button class="tab" data-act="tab" data-tab="settings">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-settings"/></svg><span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="overlay-root" class="overlay-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <noscript>
+    <div class="boot-error"><h1 class="serif">JavaScript needed</h1><p>Please enable JavaScript to open the closet.</p></div>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "Prisheta's Closet — Virtual Wardrobe",
+  "short_name": "Prisheta",
+  "description": "A private virtual wardrobe that photographs your pieces and styles them for every occasion.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#08080B",
+  "theme_color": "#08080B",
+  "categories": ["lifestyle", "shopping", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Style an occasion",
+      "short_name": "Occasions",
+      "description": "Ask the stylist what to wear",
+      "url": "./?screen=occasions",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Open the closet",
+      "short_name": "Closet",
+      "description": "Browse and add pieces",
+      "url": "./?screen=closet",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Loved looks",
+      "short_name": "Looks",
+      "description": "Revisit your saved outfits",
+      "url": "./?screen=looks",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "prishetas-closet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prisheta's Closet — a luxury-boutique virtual wardrobe PWA with occasion-based outfit advice.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "icons": "powershell -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
+    "fonts": "node scripts/fetch-fonts.mjs"
+  }
+}
