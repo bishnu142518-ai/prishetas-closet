@@ -6,6 +6,8 @@
   "description": "Prisheta's Closet — a luxury-boutique virtual wardrobe PWA with occasion-based outfit advice.",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "test": "node scripts/test-engine.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "icons": "powershell -ExecutionPolicy Bypass -File scripts/make-icons.ps1",
     "fonts": "node scripts/fetch-fonts.mjs"
   }

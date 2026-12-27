@@ -115,3 +115,10 @@ icons/                     gold P monogram at every size
 npm run fonts    # refresh self-hosted woff2 files
 npm run icons    # re-render the gold-P app icons (Windows PowerShell)
 ```
+
+## Checks
+
+```bash
+npm test         # styling-engine logic and edge cases
+npm run smoke    # headless Edge end-to-end pass (writes screenshots/)
+```

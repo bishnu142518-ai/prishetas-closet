@@ -80,11 +80,15 @@ class CDP {
     return r.result.value;
   }
   async waitFor(expression, timeout = 9000, label = expression) {
+    // Allow CSS selectors as a shorthand (e.g. "#f-save", ".item-card").
+    const js = /^[#.\[]/.test(expression)
+      ? `Boolean(document.querySelector(${JSON.stringify(expression)}))`
+      : expression;
     const t0 = Date.now();
     let last = null;
     while (Date.now() - t0 < timeout) {
       try {
-        last = await this.eval(expression);
+        last = await this.eval(js);
         if (last) return last;
       } catch (e) {
         last = e.message;
@@ -116,6 +120,8 @@ const connect = (wsUrl) =>
 
 /* ---------- helpers ---------- */
 let cdp;
+let edgeProc = null;
+let serverProc = null;
 const js = (expr) => cdp.eval(expr);
 const click = async (sel) => {
   const r = await js(`(() => {
@@ -143,10 +149,10 @@ async function main() {
   await mkdir(SHOTS, { recursive: true });
 
   // static server
-  const server = spawn(process.execPath, [path.join(ROOT, "scripts", "serve.mjs")], {
+  const server = (serverProc = spawn(process.execPath, [path.join(ROOT, "scripts", "serve.mjs")], {
     env: { ...process.env, PORT: String(PORT) },
     stdio: "ignore",
-  });
+  }));
   for (let i = 0; i < 40; i++) {
     try {
       const r = await fetch(BASE);
@@ -157,7 +163,7 @@ async function main() {
   }
 
   // headless edge
-  const edge = spawn(
+  const edge = (edgeProc = spawn(
     EDGE,
     [
       "--headless=new",
@@ -172,7 +178,7 @@ async function main() {
       BASE,
     ],
     { stdio: "ignore", detached: true, windowsHide: true }
-  );
+  ));
 
   let wsUrl = null;
   for (let i = 0; i < 60 && !wsUrl; i++) {
@@ -255,7 +261,7 @@ async function main() {
   console.log("\n4. occasion suggestions");
   await click('[data-tab="occasions"]');
   await cdp.waitFor("document.querySelectorAll('.occ-card').length > 0", 6000, "occasion cards");
-  check("5 occasions listed", (await js("document.querySelectorAll('.occ-card').length")) === 5);
+  check("6 occasions listed", (await js("document.querySelectorAll('.occ-card').length")) === 6);
   await cdp.shot("03-occasions.png");
 
   await click('.occ-card[data-occ="party"]');
@@ -351,6 +357,11 @@ async function main() {
 
 main().catch(async (err) => {
   console.error("\nSMOKE ABORTED:", err.message);
-  try { spawn("taskkill", ["/IM", "msedge.exe", "/T", "/F"], { stdio: "ignore" }); } catch {}
+  try {
+    if (edgeProc?.pid) {
+      spawn("taskkill", ["/pid", String(edgeProc.pid), "/T", "/F"], { stdio: "ignore" });
+    }
+  } catch {}
+  try { serverProc?.kill(); } catch {}
   process.exit(2);
 });
